@@ -1,0 +1,123 @@
+{
+ "arch": "cnn",
+ "input": [
+  1,
+  28,
+  28
+ ],
+ "classes": [
+  "house",
+  "windmill",
+  "tree",
+  "car",
+  "cat",
+  "fish",
+  "sailboat",
+  "ladder",
+  "umbrella",
+  "key",
+  "scissors",
+  "bicycle"
+ ],
+ "layers": [
+  {
+   "type": "conv",
+   "in": 1,
+   "out": 32,
+   "k": 3,
+   "pad": 1,
+   "w": {
+    "off": 0,
+    "len": 288
+   },
+   "b": {
+    "off": 288,
+    "len": 32
+   }
+  },
+  {
+   "type": "relu"
+  },
+  {
+   "type": "maxpool",
+   "k": 2
+  },
+  {
+   "type": "conv",
+   "in": 32,
+   "out": 64,
+   "k": 3,
+   "pad": 1,
+   "w": {
+    "off": 320,
+    "len": 18432
+   },
+   "b": {
+    "off": 18752,
+    "len": 64
+   }
+  },
+  {
+   "type": "relu"
+  },
+  {
+   "type": "maxpool",
+   "k": 2
+  },
+  {
+   "type": "conv",
+   "in": 64,
+   "out": 128,
+   "k": 3,
+   "pad": 1,
+   "w": {
+    "off": 18816,
+    "len": 73728
+   },
+   "b": {
+    "off": 92544,
+    "len": 128
+   }
+  },
+  {
+   "type": "relu"
+  },
+  {
+   "type": "maxpool",
+   "k": 2
+  },
+  {
+   "type": "flatten"
+  },
+  {
+   "type": "dense",
+   "in": 1152,
+   "out": 256,
+   "w": {
+    "off": 92672,
+    "len": 294912
+   },
+   "b": {
+    "off": 387584,
+    "len": 256
+   }
+  },
+  {
+   "type": "relu"
+  },
+  {
+   "type": "dense",
+   "in": 256,
+   "out": 12,
+   "w": {
+    "off": 387840,
+    "len": 3072
+   },
+   "b": {
+    "off": 390912,
+    "len": 12
+   }
+  }
+ ],
+ "paramCount": 390924
+}

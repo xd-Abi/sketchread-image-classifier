@@ -1,0 +1,22 @@
+{
+  "name": "sketchread",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "data": ".venv\\Scripts\\python.exe tools/fetch_data.py",
+    "train": ".venv\\Scripts\\python.exe tools/train.py",
+    "baseline": ".venv\\Scripts\\python.exe tools/train.py --arch mlp --no-export",
+    "check:preprocess": "node tools/check-preprocess.mjs",
+    "check:parity": ".venv\\Scripts\\python.exe tools/parity.py --out .parity.json && node tools/parity.mjs .parity.json",
+    "check:endtoend": "node tools/check-endtoend.mjs",
+    "check": "npm run check:preprocess && npm run check:endtoend && npm run check:parity"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@tauri-apps/cli": "^2"
+  }
+}
