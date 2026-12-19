@@ -3,6 +3,8 @@
 *An experiment in building an image classifier end to end — collecting the
 training data, training the network, and running it live in a desktop app.*
 
+![Sketchread recognising a hand-drawn house](assets/screenshot.png)
+
 A desktop app that recognises doodles. Draw a house, a windmill, a cat — anything
 from its vocabulary — and a convolutional network reports how confident it is in
 each class, live, as you draw.
